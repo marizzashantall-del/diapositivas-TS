@@ -1,0 +1,865 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PractiSocial | Presentación</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --navy: #102c43;
+  --blue: #174e68;
+  --teal: #16a6a1;
+  --mint: #dff7f1;
+  --gold: #e9b95d;
+  --white: #ffffff;
+  --ink: #18374b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #102c43;
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.presentation {
+  height: 100vh;
+  width: 100%;
+  position: relative;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  padding: 65px 8%;
+  background: #f5f9fc;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(45px) scale(.98);
+  transition: opacity .55s ease, transform .55s ease, visibility .55s;
+  overflow-y: auto;
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0) scale(1);
+  z-index: 2;
+}
+
+.slide::after {
+  content: "";
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: rgba(22,166,161,.06);
+  right: -100px;
+  bottom: -110px;
+  pointer-events: none;
+}
+
+.cover {
+  background: linear-gradient(125deg, #102c43, #175d71 65%, #16a6a1);
+  color: white;
+  text-align: center;
+  align-items: center;
+}
+
+.cover h1 {
+  font-size: clamp(55px, 8vw, 100px);
+  font-weight: 800;
+  letter-spacing: 3px;
+  animation: appear 1s ease both;
+}
+
+.cover h2 {
+  font-size: clamp(20px, 3vw, 32px);
+  margin: 12px 0;
+  color: #d8f8ef;
+  animation: appear 1.3s ease both;
+}
+
+.cover p {
+  max-width: 750px;
+  line-height: 1.9;
+  margin-top: 25px;
+  animation: appear 1.6s ease both;
+}
+
+.cover .symbol {
+  font-size: 85px;
+  margin-bottom: 15px;
+  animation: float 3s infinite ease-in-out;
+}
+
+.cover .line {
+  height: 5px;
+  width: 100px;
+  background: var(--gold);
+  border-radius: 10px;
+  margin: 22px auto;
+}
+
+.kicker {
+  color: var(--teal);
+  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+h2.title {
+  font-size: clamp(29px, 4vw, 45px);
+  line-height: 1.2;
+  color: var(--navy);
+  margin-bottom: 20px;
+}
+
+.subtitle {
+  color: #61798b;
+  line-height: 1.8;
+  font-size: 16px;
+  max-width: 850px;
+  margin-bottom: 25px;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  animation: rise .65s ease both;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 10px;
+}
+
+.grid.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 17px;
+  box-shadow: 0 8px 25px rgba(16,44,67,.07);
+  border: 1px solid #e9eff4;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(22,166,161,.16);
+}
+
+.card h3 {
+  color: var(--blue);
+  margin: 8px 0;
+  font-size: 18px;
+}
+
+.card p, .card li {
+  color: #607486;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.card .icon {
+  font-size: 35px;
+}
+
+.highlight {
+  background: linear-gradient(120deg, #dff7f1, #e9f4fb);
+  padding: 22px 25px;
+  border-left: 5px solid var(--teal);
+  border-radius: 12px;
+  margin-top: 20px;
+  line-height: 1.8;
+}
+
+.highlight strong {
+  color: var(--blue);
+}
+
+.list {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  background: white;
+  padding: 15px 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #102c4310;
+  line-height: 1.7;
+}
+
+.number {
+  background: var(--teal);
+  color: white;
+  min-width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+
+.two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.visual {
+  background: linear-gradient(145deg, #123e59, #16a6a1);
+  color: white;
+  padding: 35px;
+  border-radius: 22px;
+  text-align: center;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.visual span {
+  font-size: 80px;
+  margin-bottom: 15px;
+}
+
+.visual h3 {
+  font-size: 23px;
+}
+
+.quote {
+  font-size: 25px;
+  color: var(--navy);
+  font-weight: 600;
+  line-height: 1.7;
+  padding: 25px;
+  border-left: 5px solid var(--gold);
+  background: white;
+  border-radius: 12px;
+}
+
+.pill {
+  display: inline-block;
+  background: #dff7f1;
+  color: #087d77;
+  border-radius: 30px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  margin: 4px;
+}
+
+.final {
+  background: linear-gradient(130deg, #102c43, #176e76);
+  color: white;
+  text-align: center;
+  align-items: center;
+}
+
+.final h2 {
+  color: white;
+  font-size: clamp(35px, 5vw, 60px);
+  margin: 20px;
+}
+
+.final p {
+  max-width: 750px;
+  line-height: 1.9;
+}
+
+.final .symbol {
+  font-size: 90px;
+  animation: float 3s infinite;
+}
+
+.controls {
+  position: fixed;
+  bottom: 20px;
+  right: 30px;
+  z-index: 10;
+  display: flex;
+  gap: 10px;
+}
+
+.controls button {
+  border: none;
+  background: var(--navy);
+  color: white;
+  padding: 12px 19px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  transition: .2s;
+}
+
+.controls button:hover {
+  background: var(--teal);
+  transform: translateY(-2px);
+}
+
+.counter {
+  position: fixed;
+  bottom: 27px;
+  left: 30px;
+  color: #637c8d;
+  z-index: 10;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 5px;
+  background: var(--teal);
+  width: 0%;
+  z-index: 20;
+  transition: width .4s;
+}
+
+.footer-label {
+  position: absolute;
+  top: 25px;
+  right: 35px;
+  font-size: 11px;
+  color: #8ca0ae;
+  letter-spacing: 1px;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: scale(.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-13px); }
+}
+
+@media(max-width:700px) {
+  .slide { padding: 50px 6% 85px; }
+  .grid, .grid.three, .two-columns { grid-template-columns: 1fr; }
+  .card { padding: 16px; }
+  .controls { right: 10px; bottom: 12px; }
+  .controls button { padding: 10px 13px; }
+  .counter { left: 12px; bottom: 22px; }
+  .footer-label { display: none; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+<div class="presentation" id="presentation">
+
+<!-- 1 -->
+<section class="slide cover active">
+  <div class="symbol">🤝</div>
+  <h1>PractiSocial</h1>
+  <div class="line"></div>
+  <h2>Orientador de Prácticas Preprofesionales</h2>
+  <p>Una guía para transformar los conocimientos académicos en experiencias de intervención social.</p>
+  <div style="margin-top:35px">
+    <span class="pill">TRABAJO SOCIAL</span>
+    <span class="pill">FORMACIÓN PROFESIONAL</span>
+    <span class="pill">INTERVENCIÓN SOCIAL</span>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+<div class="content">
+  <div class="kicker">01 · Contextualización</div>
+  <h2 class="title">Introducción a las prácticas preprofesionales</h2>
+  <p class="subtitle">Las prácticas representan una etapa fundamental en la formación del estudiante de Trabajo Social.</p>
+  <div class="two-columns">
+    <div class="card">
+      <div class="icon">📚</div>
+      <h3>Formación académica</h3>
+      <p>Permite aplicar conocimientos, teorías y metodologías aprendidas en la universidad.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🌍</div>
+      <h3>Experiencia real</h3>
+      <p>Acerca al estudiante a las necesidades, problemáticas y realidades de la población.</p>
+    </div>
+  </div>
+  <div class="highlight"><strong>Idea central:</strong> aprender en la práctica significa comprender la realidad social y actuar responsablemente frente a ella.</div>
+</div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+<div class="content">
+  <div class="kicker">02 · Conociendo el proyecto</div>
+  <h2 class="title">¿Qué es PractiSocial?</h2>
+  <div class="two-columns">
+    <div>
+      <p class="subtitle">Es un orientador académico diseñado para apoyar a estudiantes de Trabajo Social durante sus prácticas preprofesionales.</p>
+      <div class="highlight">Ayuda a relacionar las actividades asignadas con las funciones, técnicas e instrumentos de la profesión.</div>
+    </div>
+    <div class="visual">
+      <span>🧭</span>
+      <h3>Orientar para intervenir</h3>
+      <p>Teoría + práctica + compromiso social</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+<div class="content">
+  <div class="kicker">03 · Importancia</div>
+  <h2 class="title">¿Por qué necesitamos orientación?</h2>
+  <div class="grid three">
+    <div class="card"><div class="icon">🎯</div><h3>Claridad</h3><p>Comprender qué hacer frente a una actividad asignada.</p></div>
+    <div class="card"><div class="icon">🛠️</div><h3>Herramientas</h3><p>Seleccionar técnicas e instrumentos adecuados.</p></div>
+    <div class="card"><div class="icon">📈</div><h3>Aprendizaje</h3><p>Fortalecer competencias y habilidades profesionales.</p></div>
+  </div>
+  <div class="highlight">Una orientación adecuada evita improvisaciones y permite desarrollar actividades con objetivos claros.</div>
+</div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+<div class="content">
+  <div class="kicker">04 · Finalidad</div>
+  <h2 class="title">Objetivos de PractiSocial</h2>
+  <div class="grid">
+    <div class="card"><h3>🎯 Objetivo general</h3><p>Orientar a los estudiantes para identificar y aplicar funciones, técnicas e instrumentos de Trabajo Social según su espacio de prácticas.</p></div>
+    <div class="card"><h3>📌 Objetivos específicos</h3><ul><li>Reconocer las actividades asignadas.</li><li>Identificar funciones profesionales.</li><li>Seleccionar instrumentos adecuados.</li><li>Fortalecer la intervención social.</li></ul></div>
+  </div>
+</div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+<div class="content">
+  <div class="kicker">05 · Formación profesional</div>
+  <h2 class="title">El estudiante de Trabajo Social</h2>
+  <div class="two-columns">
+    <div class="visual"><span>🎓</span><h3>Aprender haciendo</h3><p>Conocer la realidad, analizarla y participar en su transformación.</p></div>
+    <div>
+      <div class="list">
+        <div class="list-item">🔎 Identifica necesidades y problemas sociales.</div>
+        <div class="list-item">🤝 Participa en actividades institucionales.</div>
+        <div class="list-item">📝 Registra y sistematiza experiencias.</div>
+        <div class="list-item">👥 Trabaja con individuos, familias y comunidades.</div>
+        <div class="list-item">📚 Aprende bajo supervisión profesional.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+<div class="content">
+  <div class="kicker">06 · Funciones profesionales</div>
+  <h2 class="title">Funciones del trabajador social</h2>
+  <p class="subtitle">Las funciones se desarrollan según el contexto institucional y las competencias profesionales.</p>
+  <div class="grid three">
+    <div class="card"><div class="icon">🔍</div><h3>Investigación</h3><p>Conocer y analizar las problemáticas sociales.</p></div>
+    <div class="card"><div class="icon">🧩</div><h3>Diagnóstico</h3><p>Identificar necesidades y factores sociales.</p></div>
+    <div class="card"><div class="icon">🤝</div><h3>Orientación</h3><p>Brindar información y acompañamiento.</p></div>
+    <div class="card"><div class="icon">📋</div><h3>Planificación</h3><p>Diseñar acciones y proyectos sociales.</p></div>
+    <div class="card"><div class="icon">🌱</div><h3>Educación social</h3><p>Promover conocimientos y prevención.</p></div>
+    <div class="card"><div class="icon">📊</div><h3>Evaluación</h3><p>Analizar resultados de las intervenciones.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+<div class="content">
+  <div class="kicker">07 · Espacios de intervención</div>
+  <h2 class="title">¿Dónde puede realizar prácticas un estudiante?</h2>
+  <div class="grid three">
+    <div class="card"><div class="icon">🏫</div><h3>Colegios</h3><p>Comunidad educativa.</p></div>
+    <div class="card"><div class="icon">🏛️</div><h3>Municipalidades</h3><p>Gestión y programas sociales.</p></div>
+    <div class="card"><div class="icon">🏥</div><h3>Centros de salud</h3><p>Bienestar y atención social.</p></div>
+    <div class="card"><div class="icon">🌄</div><h3>Comunidades</h3><p>Desarrollo comunitario.</p></div>
+    <div class="card"><div class="icon">🤲</div><h3>Organizaciones</h3><p>Participación y apoyo social.</p></div>
+    <div class="card"><div class="icon">🏢</div><h3>Empresas</h3><p>Bienestar de los trabajadores.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+<div class="content">
+  <div class="kicker">08 · Ámbito educativo</div>
+  <h2 class="title">Prácticas en colegios</h2>
+  <div class="two-columns">
+    <div class="visual"><span>🏫</span><h3>Comunidad educativa</h3><p>Estudiantes · Familias · Docentes</p></div>
+    <div>
+      <h3>Actividades posibles</h3>
+      <div class="list">
+        <div class="list-item">Prevención de la violencia escolar.</div>
+        <div class="list-item">Charlas sobre convivencia.</div>
+        <div class="list-item">Orientación a padres de familia.</div>
+        <div class="list-item">Identificación de factores de riesgo.</div>
+        <div class="list-item">Promoción de derechos de los estudiantes.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+<div class="content">
+  <div class="kicker">09 · Ejemplo aplicado</div>
+  <h2 class="title">Caso: prevención de violencia escolar</h2>
+  <div class="grid">
+    <div class="card"><h3>🎯 Objetivo</h3><p>Promover el respeto y la convivencia saludable entre estudiantes.</p></div>
+    <div class="card"><h3>🧑‍🏫 Actividad</h3><p>Desarrollar una charla participativa sobre convivencia escolar.</p></div>
+    <div class="card"><h3>🛠️ Técnicas</h3><p>Charla educativa, observación y dinámica grupal.</p></div>
+    <div class="card"><h3>📄 Instrumentos</h3><p>Lista de asistencia, guía de observación y evaluación.</p></div>
+  </div>
+  <div class="highlight"><strong>Resultado esperado:</strong> mayor conocimiento sobre convivencia, respeto y rutas de orientación.</div>
+</div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+<div class="content">
+  <div class="kicker">10 · Ámbito municipal</div>
+  <h2 class="title">Prácticas en municipalidades</h2>
+  <p class="subtitle">Las municipalidades desarrollan servicios y programas orientados a responder a necesidades de la población.</p>
+  <div class="grid three">
+    <div class="card"><div class="icon">👨‍👩‍👧</div><h3>DEMUNA</h3><p>Defensa y promoción de derechos de niñas, niños y adolescentes.</p></div>
+    <div class="card"><div class="icon">👵</div><h3>CIAM</h3><p>Promoción de derechos y participación de personas adultas mayores.</p></div>
+    <div class="card"><div class="icon">♿</div><h3>OMAPED</h3><p>Promoción de derechos y participación de personas con discapacidad.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+<div class="content">
+  <div class="kicker">11 · Ejemplo aplicado</div>
+  <h2 class="title">Caso: intervención en una DEMUNA</h2>
+  <div class="two-columns">
+    <div>
+      <h3>Actividad asignada</h3>
+      <p class="subtitle">Apoyar en actividades de promoción de derechos de niñas, niños y adolescentes.</p>
+      <div class="list">
+        <div class="list-item">Preparar material informativo.</div>
+        <div class="list-item">Apoyar en campañas educativas.</div>
+        <div class="list-item">Registrar actividades autorizadas.</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Herramientas</h3>
+      <p><strong>Técnicas:</strong> entrevista, observación y charla educativa.</p>
+      <p style="margin-top:15px"><strong>Instrumentos:</strong> ficha de registro, guía de entrevista y lista de asistencia.</p>
+      <div class="highlight">Las actuaciones en casos requieren autorización y supervisión del profesional responsable.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+<div class="content">
+  <div class="kicker">12 · Ámbito de salud</div>
+  <h2 class="title">Prácticas en centros de salud</h2>
+  <div class="two-columns">
+    <div class="visual"><span>🏥</span><h3>Bienestar integral</h3><p>Persona · Familia · Comunidad</p></div>
+    <div>
+      <h3>Actividades posibles</h3>
+      <div class="list">
+        <div class="list-item">Orientación sobre servicios sociales.</div>
+        <div class="list-item">Apoyo en campañas de prevención.</div>
+        <div class="list-item">Visitas domiciliarias autorizadas.</div>
+        <div class="list-item">Identificación de necesidades sociales.</div>
+        <div class="list-item">Coordinación con redes de apoyo.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+<div class="content">
+  <div class="kicker">13 · Ejemplo aplicado</div>
+  <h2 class="title">Caso: orientación a familias</h2>
+  <div class="grid">
+    <div class="card"><h3>Situación</h3><p>Familias que necesitan conocer los servicios disponibles en el establecimiento de salud.</p></div>
+    <div class="card"><h3>Objetivo</h3><p>Facilitar el acceso a información y recursos institucionales.</p></div>
+    <div class="card"><h3>Técnicas</h3><p>Entrevista, orientación y coordinación institucional.</p></div>
+    <div class="card"><h3>Instrumentos</h3><p>Guía de entrevista y ficha de registro social autorizada.</p></div>
+  </div>
+  <div class="highlight">La información personal y sanitaria debe manejarse con estricta confidencialidad.</div>
+</div>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+<div class="content">
+  <div class="kicker">14 · Ámbito comunitario</div>
+  <h2 class="title">Prácticas en comunidades</h2>
+  <p class="subtitle">La intervención comunitaria busca fortalecer la participación y las capacidades colectivas para mejorar las condiciones de vida.</p>
+  <div class="grid three">
+    <div class="card"><div class="icon">🔎</div><h3>Diagnóstico</h3><p>Identificación de necesidades y recursos.</p></div>
+    <div class="card"><div class="icon">👥</div><h3>Organización</h3><p>Fortalecimiento de la participación.</p></div>
+    <div class="card"><div class="icon">🌱</div><h3>Desarrollo</h3><p>Promoción de iniciativas colectivas.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- 16 -->
+<section class="slide">
+<div class="content">
+  <div class="kicker">15 · Ejemplo aplicado</div>
+  <h2 class="title">Caso: diagnóstico comunitario</h2>
+  <div class="two-columns">
+    <div class="card">
+      <h3>Situación</h3>
+      <p>Una comunidad rural presenta dificultades en el acceso a servicios básicos y espacios de participación.</p>
+      <h3 style="margin-top:18px">Actividad</h3>
+      <p>Identificar las principales necesidades y recursos comunitarios.</p>
+    </div>
+    <div class="card">
+      <h3>Herramientas</h3>
+      <p><strong>Técnicas:</strong> observación, entrevista, encuesta y reunión comunitaria.</p>
+      <p style="margin-top:15px"><strong>Instrumentos:</strong> cuestionario, guía de entrevista, diario de campo y mapa comunitario.</p>
+    </div>
+  </div>
+  <div class="highlight">El diagnóstico debe construirse con la participación de los propios integrantes de la comunidad.</div>
+</div>
+</section>
+
+<!-- 17 -->
+<section class="slide">
+<div class="content">
+  <div class="kicker">16 · Ámbito organizacional</div>
+  <h2 class="title">Prácticas en organizaciones sociales</h2>
+  <div class="grid">
+    <div class="card"><div class="icon">🤝</div><h3>Participación</h3><p>Promover la integración de los miembros.</p></div>
+    <div class="card"><div class="icon">📋</div><h3>Gestión</h3><p>Apoyar en la planificación de proyectos.</p></div>
+    <div class="card"><div class="icon">🗣️</div><h3>Comunicación</h3><p>Facilitar espacios de diálogo.</p></div>
+    <div class="card"><div class="icon">📊</div><h3>Evaluación</h3><p>Registrar y analizar resultados.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- 18 -->
+<section class="slide">
+<div class="content">
+  <div class="kicker">17 · Ámbito empresarial</div>
+  <h2 class="title">Prácticas en empresas</h2>
+  <div class="two-columns">
+    <div class="visual"><span>🏢</span><h3>Bienestar laboral</h3><p>Personas y organizaciones</p></div>
+    <div>
+      <div class="list">
+        <div class="list-item">Apoyo en programas de bienestar social.</div>
+        <div class="list-item">Actividades de integración laboral.</div>
+        <div class="list-item">Encuestas de clima organizacional.</div>
+        <div class="list-item">Orientación sobre beneficios laborales.</div>
+        <div class="list-item">Apoyo en campañas de responsabilidad social.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 19 -->
+<section class="slide">
+<div class="content">
+  <div class="kicker">18 · Metodología</div>
+  <h2 class="title">Técnicas de Trabajo Social</h2>
+  <p class="subtitle">Son procedimientos que permiten obtener información, comprender situaciones y desarrollar procesos de intervención.</p>
+  <div class="grid three">
+    <div class="card"><div class="icon">🗣️</div><h3>Entrevista</h3><p>Conversación orientada a obtener información.</p></div>
+    <div class="card"><div class="icon">👁️</div><h3>Observación</h3><p>Examen sistemático de situaciones sociales.</p></div>
+    <div class="card"><div class="icon">🏠</div><h3>Visita domiciliaria</h3><p>Acercamiento al contexto familiar.</p></div>
+    <div class="card"><div class="icon">📊</div><h3>Encuesta</h3><p>Recopilación estructurada de datos.</p></div>
+    <div class="card"><div class="icon">👥</div><h3>Dinámica grupal</h3><p>Participación e interacción colectiva.</p></div>
+    <div class="card"><div class="icon">🎤</div><h3>Charla educativa</h3><p>Orientación y aprendizaje grupal.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- 20 -->
+<section class="slide">
+<div class="content">
+  <div class="kicker">19 · Recursos profesionales</div>
+  <h2 class="title">Instrumentos de Trabajo Social</h2>
+  <div class="grid three">
+    <div class="card"><h3>📄 Ficha social</h3><p>Registra información relevante de una situación social.</p></div>
+    <div class="card"><h3>👨‍👩‍👧 Genograma</h3><p>Representa gráficamente la estructura familiar.</p></div>
+    <div class="card"><h3>🌐 Ecomapa</h3><p>Representa relaciones entre la familia y su entorno.</p></div>
+    <div class="card"><h3>📓 Diario de campo</h3><p>Registra observaciones y experiencias.</p></div>
+    <div class="card"><h3>📝 Guía de entrevista</h3><p>Organiza preguntas y temas.</p></div>
+    <div class="card"><h3>📑 Informe social</h3><p>Comunica hallazgos y análisis profesionales.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- 21 -->
+<section class="slide">
+<div class="content">
+  <div class="kicker">20 · Aplicación metodológica</div>
+  <h2 class="title">¿Cómo elegir la técnica y el instrumento?</h2>
+  <div class="grid">
+    <div class="card"><h3>1. Reconocer la actividad</h3><p>¿Qué necesita realizar el practicante?</p></div>
+    <div class="card"><h3>2. Definir el objetivo</h3><p>¿Qué información o resultado se busca?</p></div>
+    <div class="card"><h3>3. Seleccionar la técnica</h3><p>¿Cómo se desarrollará la actividad?</p></div>
+    <div class="card"><h3>4. Elegir el instrumento</h3><p>¿Con qué recurso se registrará la información?</p></div>
+  </div>
+  <div class="highlight"><strong>Ejemplo:</strong> para conocer las necesidades de una comunidad se puede utilizar una entrevista como técnica y una guía de entrevista como instrumento.</div>
+</div>
+</section>
+
+<!-- 22 -->
+<section class="slide">
+<div class="content">
+  <div class="kicker">21 · Proceso de intervención</div>
+  <h2 class="title">Etapas del proceso de intervención social</h2>
+  <div class="list">
+    <div class="list-item"><span class="number">1</span><div><strong>Acercamiento:</strong> conocer la institución y población.</div></div>
+    <div class="list-item"><span class="number">2</span><div><strong>Diagnóstico:</strong> identificar necesidades y recursos.</div></div>
+    <div class="list-item"><span class="number">3</span><div><strong>Planificación:</strong> establecer objetivos y actividades.</div></div>
+    <div class="list-item"><span class="number">4</span><div><strong>Ejecución:</strong> desarrollar las acciones programadas.</div></div>
+    <div class="list-item"><span class="number">5</span><div><strong>Evaluación:</strong> analizar los resultados obtenidos.</div></div>
+    <div class="list-item"><span class="number">6</span><div><strong>Sistematización:</strong> registrar y reflexionar sobre la experiencia.</div></div>
+  </div>
+</div>
+</section>
+
+<!-- 23 -->
+<section class="slide">
+<div class="content">
+  <div class="kicker">22 · Ética profesional</div>
+  <h2 class="title">Ética y responsabilidad del practicante</h2>
+  <div class="grid three">
+    <div class="card"><div class="icon">🔐</div><h3>Confidencialidad</h3><p>Proteger la información personal.</p></div>
+    <div class="card"><div class="icon">⚖️</div><h3>Respeto</h3><p>Reconocer la dignidad y los derechos humanos.</p></div>
+    <div class="card"><div class="icon">🤝</div><h3>Responsabilidad</h3><p>Cumplir las tareas asignadas.</p></div>
+    <div class="card"><div class="icon">🌈</div><h3>No discriminación</h3><p>Atender sin prejuicios.</p></div>
+    <div class="card"><div class="icon">📚</div><h3>Preparación</h3><p>Actuar con conocimientos y prudencia.</p></div>
+    <div class="card"><div class="icon">👨‍🏫</div><h3>Supervisión</h3><p>Consultar al profesional responsable.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- 24 -->
+<section class="slide">
+<div class="content">
+  <div class="kicker">23 · Caso integrador</div>
+  <h2 class="title">¿Cómo actuaría PractiSocial?</h2>
+  <p class="subtitle">Situación: un estudiante realiza prácticas en un colegio y recibe la tarea de organizar una charla para padres de familia sobre comunicación familiar.</p>
+  <div class="grid">
+    <div class="card"><h3>🎯 Objetivo</h3><p>Promover una comunicación familiar respetuosa.</p></div>
+    <div class="card"><h3>👥 Función</h3><p>Educativa y preventiva.</p></div>
+    <div class="card"><h3>🛠️ Técnicas</h3><p>Charla y dinámica participativa.</p></div>
+    <div class="card"><h3>📋 Instrumentos</h3><p>Plan de sesión, lista de asistencia y evaluación.</p></div>
+  </div>
+  <div class="highlight"><strong>Producto final:</strong> sesión educativa desarrollada, registro de participación e informe de actividad bajo supervisión.</div>
+</div>
+</section>
+
+<!-- 25 -->
+<section class="slide final">
+  <div class="symbol">🌱</div>
+  <div class="kicker" style="color:#e9b95d">24 · Reflexión final</div>
+  <h2>El Trabajo Social se aprende también en la práctica</h2>
+  <p>Las prácticas preprofesionales permiten descubrir la realidad social, desarrollar capacidades y fortalecer nuestro compromiso con las personas, familias y comunidades.</p>
+  <div class="line"></div>
+  <h3 style="color:#dff7f1;font-size:25px">PractiSocial</h3>
+  <p style="margin-top:12px">Orientar · Aprender · Intervenir · Transformar</p>
+  <p style="margin-top:35px;color:#d2e8eb">¡Gracias por su atención!</p>
+</section>
+
+</div>
+
+<div class="counter" id="counter">01 / 25</div>
+
+<div class="controls">
+  <button onclick="previousSlide()">← Anterior</button>
+  <button onclick="nextSlide()">Siguiente →</button>
+  <button onclick="fullscreen()">⛶</button>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+let current = 0;
+
+function showSlide(index) {
+  slides[current].classList.remove('active');
+  current = Math.max(0, Math.min(index, slides.length - 1));
+  slides[current].classList.add('active');
+
+  document.getElementById('counter').textContent =
+    String(current + 1).padStart(2, '0') + ' / ' + slides.length;
+
+  document.getElementById('progress').style.width =
+    ((current + 1) / slides.length * 100) + '%';
+}
+
+function nextSlide() {
+  if (current < slides.length - 1) showSlide(current + 1);
+}
+
+function previousSlide() {
+  if (current > 0) showSlide(current - 1);
+}
+
+function fullscreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen();
+  } else {
+    document.exitFullscreen();
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+  if (e.key === 'ArrowLeft') previousSlide();
+});
+
+showSlide(0);
+</script>
+
+</body>
+</html>
